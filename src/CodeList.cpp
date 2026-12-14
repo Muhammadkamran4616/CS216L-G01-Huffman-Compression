@@ -46,4 +46,5 @@ void CodeList::displayTable() const {
                   << std::setw(16) << curr->data.frequency
                   << curr->data.code << "\n";
         curr = curr->next;
-    }
+    }    std::cout << "------------------------------------------------------------\n";
+}

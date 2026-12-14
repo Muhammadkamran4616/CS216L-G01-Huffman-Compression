@@ -1,4 +1,4 @@
-#include "../include/HuffmanTree.h"
+﻿#include "../include/HuffmanTree.h"
 #include "../include/CodeList.h"
 #include "../include/CodeEntry.h"
 #include "../include/BitWriter.h"
@@ -61,7 +61,7 @@ void HuffmanTree::buildCodes(HuffmanNode* n, std::string path, CodeList& out) {
     if (n->isLeaf()) {
         std::string finalCode = path.empty() ? "0" : path;
         CodeEntry entry(n->symbol, n->freq, finalCode);
-        out.add(entry);
+        out.addEntry(entry.symbol, entry.frequency, entry.code);
         return;
     }
 
@@ -100,7 +100,7 @@ HuffmanNode* HuffmanTree::deserializeNode(BitReader& br) {
     if (bit == -1) return nullptr;
 
     if (bit == 1) {
-        unsigned char sym = br.readByte();
+        unsigned char sym = 0; br.readByte(sym);
         return new HuffmanNode(sym, 0);
     } else {
         HuffmanNode* left = deserializeNode(br);
